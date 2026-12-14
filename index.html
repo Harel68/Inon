@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אלון חלקי חילוף | חלקי חילוף לרכב – מקורי וחליפי</title>
+<meta name="description" content="אלון חלקי חילוף – חלקי חילוף מקוריים וחליפיים לכל סוגי הרכבים. מחירים הוגנים, אחריות ומשלוחים לכל הארץ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f1b2d;
+    --navy-2:#16263d;
+    --orange:#ff6a13;
+    --orange-dark:#e45a08;
+    --text:#1d2433;
+    --muted:#5b6577;
+    --bg:#f4f6f9;
+    --card:#ffffff;
+    --line:#e3e7ee;
+    --wa:#25d366;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Heebo',system-ui,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1140px,92%);margin-inline:auto}
+  svg{display:block}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(15,27,45,.96);backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;letter-spacing:-.3px}
+  .logo-mark{width:38px;height:38px;border-radius:10px;background:var(--orange);display:grid;place-items:center}
+  .logo small{display:block;font-weight:500;font-size:.72rem;opacity:.7;letter-spacing:0;margin-top:-4px}
+  .nav-links{display:flex;gap:26px;font-weight:500;font-size:.95rem}
+  .nav-links a{opacity:.85;transition:.2s}
+  .nav-links a:hover{opacity:1;color:var(--orange)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-weight:700;font-size:1rem;border:none;cursor:pointer;border-radius:12px;padding:13px 22px;transition:.2s}
+  .btn-orange{background:var(--orange);color:#fff}
+  .btn-orange:hover{background:var(--orange-dark);transform:translateY(-1px)}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-wa:hover{filter:brightness(.95);transform:translateY(-1px)}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+  .btn-ghost:hover{background:rgba(255,255,255,.18)}
+  .btn-sm{padding:9px 16px;font-size:.92rem}
+
+  /* ---------- Hero ---------- */
+  .hero{background:
+      radial-gradient(900px 400px at 10% 0%,rgba(255,106,19,.22),transparent 60%),
+      linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;padding:72px 0 120px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative;z-index:1}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,106,19,.15);color:#ffb27f;border:1px solid rgba(255,106,19,.35);padding:6px 14px;border-radius:999px;font-size:.88rem;font-weight:500;margin-bottom:18px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.2)}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.15;font-weight:900;letter-spacing:-.5px;margin-bottom:16px}
+  .hero h1 span{color:var(--orange)}
+  .hero p.lead{font-size:1.15rem;opacity:.85;max-width:520px;margin-bottom:28px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:22px;font-size:.95rem;opacity:.9}
+  .hero-points div{display:flex;align-items:center;gap:8px}
+
+  /* Search card */
+  .search-card{background:#fff;color:var(--text);border-radius:20px;padding:28px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .search-card h2{font-size:1.35rem;font-weight:800;margin-bottom:4px}
+  .search-card p{color:var(--muted);font-size:.95rem;margin-bottom:18px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:.85rem;font-weight:700;margin-bottom:5px}
+  .field input,.field select{width:100%;font-family:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fafbfc;color:var(--text);transition:.2s}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--orange);background:#fff}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .search-card .btn{width:100%;margin-top:6px}
+  .note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:10px}
+
+  /* ---------- Strip ---------- */
+  .strip{margin-top:-56px;position:relative;z-index:2}
+  .strip-inner{background:#fff;border-radius:var(--radius);box-shadow:0 12px 30px rgba(15,27,45,.08);display:grid;grid-template-columns:repeat(4,1fr)}
+  .strip-item{display:flex;align-items:center;gap:14px;padding:22px 24px}
+  .strip-item + .strip-item{border-right:1px solid var(--line)}
+  .ico{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:rgba(255,106,19,.1);color:var(--orange);display:grid;place-items:center}
+  .strip-item strong{display:block;font-size:1rem}
+  .strip-item span{font-size:.86rem;color:var(--muted)}
+
+  /* ---------- Sections ---------- */
+  section{padding:84px 0}
+  .sec-head{text-align:center;max-width:620px;margin:0 auto 44px}
+  .sec-head .kicker{color:var(--orange);font-weight:700;font-size:.9rem;letter-spacing:.5px}
+  .sec-head h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:900;margin:4px 0 10px;letter-spacing:-.3px}
+  .sec-head p{color:var(--muted)}
+
+  .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .cat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;transition:.25s;cursor:pointer;position:relative;overflow:hidden}
+  .cat:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(15,27,45,.1);border-color:transparent}
+  .cat:hover .cat-ico{background:var(--orange);color:#fff}
+  .cat-ico{width:54px;height:54px;border-radius:14px;background:var(--bg);color:var(--navy);display:grid;place-items:center;margin-bottom:14px;transition:.25s}
+  .cat h3{font-size:1.08rem;font-weight:800;margin-bottom:4px}
+  .cat p{font-size:.88rem;color:var(--muted)}
+  .cat .arrow{position:absolute;left:18px;top:24px;color:var(--line);transition:.25s}
+  .cat:hover .arrow{color:var(--orange);left:14px}
+
+  /* Brands */
+  .brands{background:#fff;border-block:1px solid var(--line);padding:38px 0}
+  .brands-title{text-align:center;font-weight:700;color:var(--muted);margin-bottom:18px;font-size:.95rem}
+  .brand-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .brand-list span{padding:8px 18px;border:1px solid var(--line);border-radius:999px;font-weight:700;color:var(--navy);font-size:.95rem;background:var(--bg)}
+
+  /* Why us */
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .why-text h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:900;line-height:1.2;margin:4px 0 14px}
+  .why-text .kicker{color:var(--orange);font-weight:700;font-size:.9rem}
+  .why-text > p{color:var(--muted);margin-bottom:24px}
+  .why-list{display:grid;gap:16px}
+  .why-list li{list-style:none;display:flex;gap:14px;align-items:flex-start}
+  .check{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;margin-top:2px}
+  .why-list strong{display:block}
+  .why-list span{color:var(--muted);font-size:.93rem}
+  .why-visual{background:linear-gradient(150deg,var(--navy),var(--navy-2));border-radius:24px;padding:36px;color:#fff;position:relative;overflow:hidden}
+  .why-visual::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(255,106,19,.18);top:-90px;left:-90px}
+  .step{display:flex;gap:16px;align-items:flex-start;position:relative;padding-bottom:26px}
+  .step:last-child{padding-bottom:0}
+  .step:not(:last-child)::after{content:"";position:absolute;right:19px;top:42px;bottom:4px;width:2px;background:rgba(255,255,255,.15)}
+  .step-num{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:900;font-size:1.05rem}
+  .step strong{display:block;font-size:1.05rem}
+  .step span{opacity:.75;font-size:.93rem}
+  .why-visual h3{font-size:1.3rem;font-weight:800;margin-bottom:24px;position:relative}
+
+  /* Contact */
+  .contact{background:var(--navy);color:#fff}
+  .contact .sec-head p{color:rgba(255,255,255,.7)}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .c-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:26px}
+  .c-card .ico{background:rgba(255,106,19,.15);margin-bottom:14px}
+  .c-card h3{font-size:1.1rem;font-weight:800;margin-bottom:8px}
+  .c-card p,.c-card td{color:rgba(255,255,255,.75);font-size:.95rem}
+  .c-card table{width:100%;border-collapse:collapse}
+  .c-card td{padding:3px 0}
+  .c-card td:last-child{text-align:left;color:#fff;font-weight:500}
+  .c-card .btn{margin-top:14px}
+  .cta-band{margin-top:44px;background:var(--orange);border-radius:20px;padding:34px 36px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .cta-band h3{font-size:1.5rem;font-weight:900}
+  .cta-band p{opacity:.9}
+  .cta-band .btn{background:#fff;color:var(--orange-dark)}
+
+  footer{background:#0a1322;color:rgba(255,255,255,.55);padding:26px 0;font-size:.88rem}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* Floating WhatsApp */
+  .wa-float{position:fixed;bottom:20px;left:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 25px rgba(37,211,102,.45);transition:.2s}
+  .wa-float:hover{transform:scale(1.07)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .hero-grid,.why{grid-template-columns:1fr}
+    .cats{grid-template-columns:repeat(2,1fr)}
+    .strip-inner{grid-template-columns:1fr 1fr}
+    .strip-item:nth-child(3){border-right:none}
+    .strip-item:nth-child(n+3){border-top:1px solid var(--line)}
+    .contact-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:560px){
+    .hero{padding:44px 0 100px}
+    .cats{grid-template-columns:1fr 1fr;gap:12px}
+    .cat{padding:18px 14px}
+    .cat .arrow{display:none}
+    .strip-inner{grid-template-columns:1fr}
+    .strip-item + .strip-item{border-right:none;border-top:1px solid var(--line)}
+    .hero-ctas .btn{flex:1}
+    .row-2{grid-template-columns:1fr}
+    section{padding:64px 0}
+    .cta-band{padding:28px 24px}
+    .nav .btn-label{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- =====================================================
+     הגדרות לעריכה: שנה כאן את פרטי העסק
+     ===================================================== -->
+<!-- מספר הטלפון מופיע בכמה מקומות בדף כ-050-000-0000 -->
+<!-- מספר הוואטסאפ מוגדר בסקריפט בתחתית הקובץ (WHATSAPP_NUMBER) -->
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </div>
+      <div>אלון<small>חלקי חילוף לרכב</small></div>
+    </a>
+    <nav class="nav-links">
+      <a href="#categories">קטגוריות</a>
+      <a href="#why">למה אנחנו</a>
+      <a href="#contact">שעות וכתובת</a>
+    </nav>
+    <a href="tel:0500000000" class="btn btn-orange btn-sm">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span class="btn-label">050-000-0000</span>
+    </a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge"><span class="dot"></span>פתוחים היום · משלוחים לכל הארץ</div>
+      <h1>כל חלקי החילוף לרכב שלך<br><span>במקום אחד.</span></h1>
+      <p class="lead">חלקים מקוריים וחליפיים איכותיים לכל סוגי הרכבים, במחירים הוגנים ועם אחריות. לא מוצאים חלק? אנחנו נשיג אותו.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-wa js-wa" data-msg="שלום, אני מחפש חלק לרכב">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43a9.38 9.38 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.8.7.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.01-1.58a11.33 11.33 0 0 0 5.43 1.38h.01c6.26 0 11.35-5.1 11.36-11.35 0-3.03-1.18-5.89-3.33-8.03"/></svg>
+          שלחו לנו וואטסאפ
+        </a>
+        <a href="tel:0500000000" class="btn btn-ghost">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          התקשרו עכשיו
+        </a>
+      </div>
+      <div class="hero-points">
+        <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff6a13" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>מקורי וחליפי</div>
+        <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff6a13" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>אחריות על כל חלק</div>
+        <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff6a13" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>ייעוץ מקצועי חינם</div>
+      </div>
+    </div>
+
+    <!-- טופס חיפוש חלק: שולח את הפרטים לוואטסאפ -->
+    <form class="search-card" id="partForm">
+      <h2>מחפשים חלק?</h2>
+      <p>מלאו את הפרטים ונחזור אליכם עם מחיר וזמינות.</p>
+      <div class="row-2">
+        <div class="field">
+          <label for="make">יצרן</label>
+          <select id="make" required>
+            <option value="">בחרו יצרן</option>
+            <option>טויוטה</option><option>יונדאי</option><option>קיה</option>
+            <option>מאזדה</option><option>סקודה</option><option>פולקסווגן</option>
+            <option>מיצובישי</option><option>ניסאן</option><option>שברולט</option>
+            <option>סוזוקי</option><option>רנו</option><option>פיג'ו</option>
+            <option>סיטרואן</option><option>הונדה</option><option>אחר</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="year">שנת ייצור</label>
+          <input id="year" type="number" inputmode="numeric" min="1980" max="2027" placeholder="לדוגמה 2018">
+        </div>
+      </div>
+      <div class="field">
+        <label for="model">דגם</label>
+        <input id="model" type="text" placeholder="לדוגמה: קורולה, i30, ספורטאז'" required>
+      </div>
+      <div class="field">
+        <label for="part">איזה חלק צריך?</label>
+        <input id="part" type="text" placeholder="לדוגמה: רפידות בלם קדמיות" required>
+      </div>
+      <button type="submit" class="btn btn-orange">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        בדקו לי מחיר וזמינות
+      </button>
+      <div class="note">הבקשה תישלח אלינו בוואטסאפ · מענה מהיר בשעות הפעילות</div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= STRIP ================= -->
+<div class="container strip">
+  <div class="strip-inner">
+    <div class="strip-item">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+      <div><strong>משלוחים לכל הארץ</strong><span>או איסוף עצמי מהחנות</span></div>
+    </div>
+    <div class="strip-item">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><strong>אחריות על החלקים</strong><span>קונים בראש שקט</span></div>
+    </div>
+    <div class="strip-item">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      <div><strong>מחירים הוגנים</strong><span>מקורי או חליפי, לפי התקציב</span></div>
+    </div>
+    <div class="strip-item">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <div><strong>ייעוץ מקצועי</strong><span>נעזור למצוא את החלק הנכון</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CATEGORIES ================= -->
+<section id="categories">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">מה יש אצלנו</div>
+      <h2>קטגוריות חלקים</h2>
+      <p>לחצו על קטגוריה כדי לשלוח לנו בקשה ישירות בוואטסאפ</p>
+    </div>
+    <div class="cats">
+      <a class="cat js-wa" data-msg="שלום, אני מחפש חלקי מנוע">
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <div class="cat-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h2V7h4V5h4v2h3l2 2h2v8h-2l-2 2H8l-2-2H4z"/><path d="M1 11v4"/><path d="M10 11h4"/></svg></div>
+        <h3>מנוע</h3><p>רצועות, אטמים, משאבות מים</p>
+      </a>
+      <a class="cat js-wa" data-msg="שלום, אני מחפש חלקים למערכת הבלמים">
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <div class="cat-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+        <h3>בלמים</h3><p>רפידות, דיסקים, צלחות</p>
+      </a>
+      <a class="cat js-wa" data-msg="שלום, אני מחפש חלקי מתלים והיגוי">
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <div class="cat-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M12 19v3"/><path d="M8 5h8M8 19h8"/><path d="M9 8l6 2-6 2 6 2-6 2"/></svg></div>
+        <h3>מתלים והיגוי</h3><p>בולמי זעזועים, מוטות, זרועות</p>
+      </a>
+      <a class="cat js-wa" data-msg="שלום, אני מחפש חלקי חשמל לרכב">
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <div class="cat-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M6 7V4h3v3M15 7V4h3v3"/><path d="M7 13h3M8.5 11.5v3M14 13h3"/></svg></div>
+        <h3>חשמל ומצברים</h3><p>מצברים, אלטרנטורים, סטרטרים</p>
+      </a>
+      <a class="cat js-wa" data-msg="שלום, אני מחפש פנסים או מראות">
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <div class="cat-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5c4 0 7 3 7 7s-3 7-7 7c-2 0-3-1-3-7s1-7 3-7z"/><path d="M8 7H3M8 12H2M8 17H3"/></svg></div>
+        <h3>פנסים ומראות</h3><p>פנסים קדמיים, אחוריים, מראות צד</p>
+      </a>
+      <a class="cat js-wa" data-msg="שלום, אני מחפש פילטרים ושמנים">
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <div class="cat-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6 6.3 6 11.3a6 6 0 0 1-12 0c0-5 6-11.3 6-11.3z"/></svg></div>
+        <h3>פילטרים ושמנים</h3><p>שמן מנוע, פילטר אוויר, שמן, דלק</p>
+      </a>
+      <a class="cat js-wa" data-msg="שלום, אני מחפש חלקי מרכב">
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <div class="cat-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h11l4 5h1v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5M5 12h15"/></svg></div>
+        <h3>מרכב ופחחות</h3><p>פגושים, כנפיים, מכסי מנוע</p>
+      </a>
+      <a class="cat js-wa" data-msg="שלום, אני מחפש חלקים למערכת המיזוג או הקירור">
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <div class="cat-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9"/></svg></div>
+        <h3>מיזוג וקירור</h3><p>רדיאטורים, מדחסים, מאווררים</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BRANDS ================= -->
+<div class="brands">
+  <div class="container">
+    <div class="brands-title">חלקים לכל היצרנים המובילים</div>
+    <div class="brand-list">
+      <span>טויוטה</span><span>יונדאי</span><span>קיה</span><span>מאזדה</span><span>סקודה</span>
+      <span>פולקסווגן</span><span>מיצובישי</span><span>ניסאן</span><span>שברולט</span><span>סוזוקי</span>
+      <span>רנו</span><span>פיג'ו</span><span>סיטרואן</span><span>הונדה</span><span>ועוד</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= WHY US ================= -->
+<section id="why">
+  <div class="container why">
+    <div class="why-text">
+      <div class="kicker">למה לקנות אצלנו</div>
+      <h2>חלק נכון, במחיר נכון,<br>בלי כאב ראש.</h2>
+      <p>אנחנו יודעים כמה מתסכל לחכות לחלק שלא מגיע או לגלות שקיבלתם חלק שלא מתאים. לכן אנחנו בודקים כל הזמנה לפי פרטי הרכב לפני שהיא יוצאת.</p>
+      <ul class="why-list">
+        <li><div class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>התאמה מדויקת לרכב</strong><span>מספר רישוי או מספר שלדה, ואנחנו מוצאים את החלק המדויק.</span></div></li>
+        <li><div class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>מקורי או חליפי, אתם בוחרים</strong><span>נציג לכם את האפשרויות ואת ההבדלים ביניהן, בשקיפות מלאה.</span></div></li>
+        <li><div class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>מלאי רחב והזמנות מיוחדות</strong><span>אין במלאי? נזמין עבורכם ונעדכן על זמן ההגעה.</span></div></li>
+        <li><div class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>שירות גם למוסכים</strong><span>מחירים ותנאים מיוחדים ללקוחות עסקיים.</span></div></li>
+      </ul>
+    </div>
+    <div class="why-visual">
+      <h3>איך זה עובד?</h3>
+      <div class="step"><div class="step-num">1</div><div><strong>שולחים לנו פרטים</strong><span>יצרן, דגם, שנה והחלק שצריך, בוואטסאפ או בטלפון.</span></div></div>
+      <div class="step"><div class="step-num">2</div><div><strong>מקבלים הצעת מחיר</strong><span>נבדוק התאמה וזמינות ונחזור אליכם עם מחיר.</span></div></div>
+      <div class="step"><div class="step-num">3</div><div><strong>איסוף או משלוח</strong><span>אוספים מהחנות או מקבלים עד הבית או המוסך.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">בואו לבקר</div>
+      <h2>שעות פעילות ויצירת קשר</h2>
+      <p>נשמח לעזור בטלפון, בוואטסאפ או בחנות</p>
+    </div>
+    <div class="contact-grid">
+      <div class="c-card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>כתובת החנות</h3>
+        <!-- לעריכה: כתובת החנות -->
+        <p>רחוב התעשייה 1, אזור התעשייה<br>שם העיר</p>
+        <a class="btn btn-orange btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D7%A8%D7%97%D7%95%D7%91+%D7%94%D7%AA%D7%A2%D7%A9%D7%99%D7%99%D7%94+1">ניווט לחנות</a>
+      </div>
+      <div class="c-card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>שעות פעילות</h3>
+        <!-- לעריכה: שעות הפעילות -->
+        <table>
+          <tr><td>ראשון – חמישי</td><td>08:00 – 18:00</td></tr>
+          <tr><td>שישי וערבי חג</td><td>08:00 – 13:00</td></tr>
+          <tr><td>שבת</td><td>סגור</td></tr>
+        </table>
+      </div>
+      <div class="c-card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <h3>טלפון ווואטסאפ</h3>
+        <!-- לעריכה: מספר הטלפון -->
+        <p>050-000-0000</p>
+        <a class="btn btn-wa btn-sm js-wa" href="#" data-msg="שלום, יש לי שאלה">לשיחה בוואטסאפ</a>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <div>
+        <h3>לא בטוחים איזה חלק צריך?</h3>
+        <p>שלחו תמונה של החלק בוואטסאפ ונזהה אותו בשבילכם.</p>
+      </div>
+      <a href="#" class="btn js-wa" data-msg="שלום, אני רוצה לשלוח תמונה של חלק לזיהוי">שליחת תמונה בוואטסאפ</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot">
+    <div>© <span id="yr"></span> אלון חלקי חילוף. כל הזכויות שמורות.</div>
+    <div>חלקי חילוף מקוריים וחליפיים לכל סוגי הרכבים</div>
+  </div>
+</footer>
+
+<!-- כפתור וואטסאפ צף -->
+<a href="#" class="wa-float js-wa" data-msg="שלום, אני מחפש חלק לרכב" aria-label="וואטסאפ">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43a9.38 9.38 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.8.7.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.01-1.58a11.33 11.33 0 0 0 5.43 1.38h.01c6.26 0 11.35-5.1 11.36-11.35 0-3.03-1.18-5.89-3.33-8.03"/></svg>
+</a>
+
+<script>
+  // ===== לעריכה: מספר הוואטסאפ בפורמט בינלאומי, בלי 0 בהתחלה ובלי מקפים =====
+  // לדוגמה: 050-123-4567 נכתב כאן 972501234567
+  const WHATSAPP_NUMBER = '972500000000';
+
+  function waLink(msg){
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+  }
+
+  document.querySelectorAll('.js-wa').forEach(el => {
+    el.href = waLink(el.dataset.msg || 'שלום');
+    el.target = '_blank';
+    el.rel = 'noopener';
+  });
+
+  document.getElementById('partForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const make  = document.getElementById('make').value;
+    const model = document.getElementById('model').value.trim();
+    const year  = document.getElementById('year').value.trim();
+    const part  = document.getElementById('part').value.trim();
+    const msg = 'שלום, אני מחפש חלק לרכב:\n'
+      + 'יצרן: ' + make + '\n'
+      + 'דגם: ' + model + '\n'
+      + (year ? 'שנה: ' + year + '\n' : '')
+      + 'חלק: ' + part;
+    window.open(waLink(msg), '_blank');
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
