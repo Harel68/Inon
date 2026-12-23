@@ -262,14 +262,52 @@
   <div class="container">© <span id="yr"></span> מזומן-פלוס</div>
 </footer>
 
-<script>
+<script type="module">
+  import { firebaseConfig, ORDERS_COLLECTION } from './firebase-config.js';
+
   document.getElementById('yr').textContent = new Date().getFullYear();
-  document.getElementById('orderForm').addEventListener('submit', function(e){
+
+  const form = document.getElementById('orderForm');
+  const msg = document.getElementById('msg');
+  const btn = form.querySelector('button[type="submit"]');
+
+  // טוענים את Firebase רק אם הוגדר
+  let dbApi = null;
+  async function getDb(){
+    if (dbApi || !firebaseConfig.apiKey) return dbApi;
+    const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+    const fs = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+    const app = initializeApp(firebaseConfig);
+    dbApi = { db: fs.getFirestore(app), ...fs };
+    return dbApi;
+  }
+
+  function show(text){ msg.textContent = text; msg.classList.add('show'); }
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const msg = document.getElementById('msg');
-    const picked = this.querySelectorAll('input[name="item"]:checked').length;
-    msg.textContent = picked ? 'ההזמנה נשלחה!' : 'סמנו לפחות פריט אחד';
-    msg.classList.add('show');
+    const items = [...form.querySelectorAll('input[name="item"]:checked')].map(i => i.parentElement.textContent.trim());
+    const model = document.getElementById('machine').value.trim().slice(0, 200);
+    if (!items.length) { show('סמנו לפחות פריט אחד'); return; }
+
+    btn.disabled = true;
+    try {
+      const api = await getDb();
+      if (api) {
+        await api.addDoc(api.collection(api.db, ORDERS_COLLECTION), {
+          items,
+          model,
+          createdAt: api.serverTimestamp()
+        });
+      }
+      show('ההזמנה נשלחה!');
+      form.reset();
+    } catch (err) {
+      console.error(err);
+      show('משהו השתבש, נסו שוב');
+    } finally {
+      btn.disabled = false;
+    }
   });
 </script>
 </body>

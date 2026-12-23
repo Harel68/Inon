@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="money">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>מזומן-פלוס | לוח הזמנות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Rubik:wght@400;500;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Varela+Round&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     10 ערכות עיצוב – כל אחת מגדירה צבעים, גופן ועיגול פינות
+     ========================================================= */
+  :root,[data-theme="money"]{
+    --bg:#f3f6f4; --surface:#ffffff; --surface-2:#eef3f0; --text:#1c2622; --muted:#5f6f68;
+    --accent:#0e3b2e; --accent-text:#ffffff; --accent-2:#e8b931; --border:#dfe7e2;
+    --hdr-bg:#0e3b2e; --hdr-text:#ffffff; --font:'Heebo',sans-serif; --head-font:'Heebo',sans-serif;
+    --radius:16px; --shadow:0 8px 24px rgba(14,59,46,.08);
+  }
+  [data-theme="neon"]{
+    --bg:#0b0d17; --surface:#141827; --surface-2:#1c2135; --text:#e8ecff; --muted:#8a93b8;
+    --accent:#00e5ff; --accent-text:#0b0d17; --accent-2:#ff2bd6; --border:#262c45;
+    --hdr-bg:#0b0d17; --hdr-text:#e8ecff; --font:'Rubik',sans-serif; --head-font:'Rubik',sans-serif;
+    --radius:14px; --shadow:0 0 0 1px rgba(0,229,255,.08),0 10px 30px rgba(0,0,0,.5);
+  }
+  [data-theme="clean"]{
+    --bg:#fafafa; --surface:#ffffff; --surface-2:#f2f2f4; --text:#18181b; --muted:#71717a;
+    --accent:#2563eb; --accent-text:#ffffff; --accent-2:#2563eb; --border:#e4e4e7;
+    --hdr-bg:#ffffff; --hdr-text:#18181b; --font:'Heebo',sans-serif; --head-font:'Heebo',sans-serif;
+    --radius:12px; --shadow:0 1px 3px rgba(0,0,0,.06);
+  }
+  [data-theme="vault"]{
+    --bg:#0f1626; --surface:#18223a; --surface-2:#1f2b48; --text:#f1ead8; --muted:#a3a08f;
+    --accent:#d4af37; --accent-text:#0f1626; --accent-2:#d4af37; --border:#2b3858;
+    --hdr-bg:#0a101d; --hdr-text:#f1ead8; --font:'Heebo',sans-serif; --head-font:'Frank Ruhl Libre',serif;
+    --radius:10px; --shadow:0 12px 30px rgba(0,0,0,.35);
+  }
+  [data-theme="terminal"]{
+    --bg:#000000; --surface:#050f05; --surface-2:#0a1a0a; --text:#33ff66; --muted:#1f9e40;
+    --accent:#33ff66; --accent-text:#000000; --accent-2:#ccff00; --border:#124d1f;
+    --hdr-bg:#000000; --hdr-text:#33ff66; --font:'Courier New',monospace; --head-font:'Courier New',monospace;
+    --radius:0px; --shadow:none;
+  }
+  [data-theme="pop"]{
+    --bg:#fff0f6; --surface:#ffffff; --surface-2:#ffe3ef; --text:#3b0a2a; --muted:#9b4d7a;
+    --accent:#ff2e88; --accent-text:#ffffff; --accent-2:#7c3aed; --border:#ffc9e0;
+    --hdr-bg:#ff2e88; --hdr-text:#ffffff; --font:'Varela Round',sans-serif; --head-font:'Secular One',sans-serif;
+    --radius:22px; --shadow:0 10px 24px rgba(255,46,136,.15);
+  }
+  [data-theme="paper"]{
+    --bg:#f4ecd8; --surface:#fbf6e9; --surface-2:#efe4c8; --text:#3a2e1f; --muted:#7a6a52;
+    --accent:#7a2e1d; --accent-text:#fbf6e9; --accent-2:#a8742c; --border:#dccfae;
+    --hdr-bg:#3a2e1f; --hdr-text:#f4ecd8; --font:'Frank Ruhl Libre',serif; --head-font:'Frank Ruhl Libre',serif;
+    --radius:4px; --shadow:0 2px 0 #dccfae;
+  }
+  [data-theme="cosmic"]{
+    --bg:#140b2e; --surface:#1f1347; --surface-2:#2a1a5e; --text:#efe9ff; --muted:#a99bd6;
+    --accent:#a78bfa; --accent-text:#140b2e; --accent-2:#f0abfc; --border:#352670;
+    --hdr-bg:#0d0720; --hdr-text:#efe9ff; --font:'Rubik',sans-serif; --head-font:'Secular One',sans-serif;
+    --radius:18px; --shadow:0 12px 34px rgba(0,0,0,.4);
+  }
+  [data-theme="sunset"]{
+    --bg:#fff5ec; --surface:#ffffff; --surface-2:#ffe8d6; --text:#3d1f0f; --muted:#94603f;
+    --accent:#f25c05; --accent-text:#ffffff; --accent-2:#d7263d; --border:#fbd5b8;
+    --hdr-bg:#3d1f0f; --hdr-text:#fff5ec; --font:'Rubik',sans-serif; --head-font:'Rubik',sans-serif;
+    --radius:14px; --shadow:0 10px 24px rgba(242,92,5,.12);
+  }
+  [data-theme="mono"]{
+    --bg:#ffffff; --surface:#ffffff; --surface-2:#f0f0f0; --text:#000000; --muted:#555555;
+    --accent:#000000; --accent-text:#ffffff; --accent-2:#000000; --border:#000000;
+    --hdr-bg:#000000; --hdr-text:#ffffff; --font:'Heebo',sans-serif; --head-font:'Heebo',sans-serif;
+    --radius:0px; --shadow:4px 4px 0 #000;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;transition:background .3s,color .3s}
+  h1,h2,h3{font-family:var(--head-font)}
+  .wrap{width:min(1280px,94%);margin-inline:auto}
+
+  /* Header */
+  header{background:var(--hdr-bg);color:var(--hdr-text);border-bottom:1px solid var(--border)}
+  .hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{width:42px;height:42px;border-radius:var(--radius);background:var(--accent-2);color:var(--hdr-bg);display:grid;place-items:center;font-weight:900;font-size:1.3rem}
+  [data-theme="clean"] .brand-mark,[data-theme="mono"] .brand-mark{color:#fff}
+  .brand h1{font-size:1.35rem;font-weight:800;line-height:1.2}
+  .brand small{display:block;opacity:.7;font-size:.85rem;font-family:var(--font)}
+  .live{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;padding:6px 14px;border-radius:999px;border:1px solid currentColor;opacity:.9}
+  .live .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;animation:pulse 1.6s infinite}
+  .live.off .dot{background:#f59e0b;animation:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+
+  /* Theme picker */
+  .themes{background:var(--surface);border-bottom:1px solid var(--border)}
+  .themes-inner{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}
+  .themes-label{flex:0 0 auto;align-self:center;font-weight:700;font-size:.88rem;color:var(--muted);margin-left:6px}
+  .tbtn{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 14px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-family:var(--font);font-size:.88rem;font-weight:600;cursor:pointer;transition:.15s}
+  .tbtn:hover{border-color:var(--accent)}
+  .tbtn.active{border-color:var(--accent);background:var(--surface-2);box-shadow:0 0 0 2px var(--accent) inset}
+  .sw{display:flex;border-radius:50%;overflow:hidden;width:20px;height:20px;border:1px solid rgba(0,0,0,.15);flex:0 0 auto}
+  .sw i{flex:1}
+
+  .demo-banner{background:var(--accent-2);color:#111;text-align:center;font-size:.9rem;font-weight:700;padding:8px 12px}
+  .demo-banner[hidden]{display:none}
+
+  /* Layout */
+  .layout{display:grid;grid-template-columns:330px 1fr;gap:24px;padding:24px 0 60px;align-items:start}
+  aside{position:sticky;top:16px;display:grid;gap:16px}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .panel h2{font-size:1rem;font-weight:800;margin-bottom:14px}
+
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .kpi.main{grid-column:1 / -1;background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+  .kpi .v{font-size:1.9rem;font-weight:900;line-height:1.1;font-family:var(--head-font)}
+  .kpi.main .v{font-size:2.8rem}
+  .kpi .l{font-size:.85rem;opacity:.8;margin-top:4px}
+
+  .bars{display:grid;gap:12px}
+  .bar-row .top{display:flex;justify-content:space-between;gap:8px;font-size:.88rem;margin-bottom:5px}
+  .bar-row .top b{font-weight:800}
+  .track{height:9px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+  [data-theme="terminal"] .track,[data-theme="mono"] .track{border-radius:0}
+  .fill{height:100%;background:var(--accent);border-radius:inherit;transition:width .5s ease}
+
+  .models{display:flex;flex-wrap:wrap;gap:6px}
+  .models span{font-size:.82rem;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)}
+  .models span b{margin-right:4px;color:var(--accent)}
+  .empty-s{color:var(--muted);font-size:.9rem}
+
+  /* Feed */
+  main{min-width:0}
+  .feed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .feed-head h2{font-size:1.4rem;font-weight:800}
+  .search{flex:0 1 300px;font-family:var(--font);font-size:.95rem;padding:10px 14px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);color:var(--text)}
+  .search:focus{outline:none;border-color:var(--accent)}
+
+  .feed{display:grid;gap:14px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .card.new{animation:pop .7s ease}
+  @keyframes pop{0%{opacity:0;transform:translateY(-10px)}60%{opacity:1;box-shadow:0 0 0 3px var(--accent)}100%{transform:none}}
+  .c-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--surface-2);color:var(--accent);display:grid;place-items:center;font-weight:900;font-size:1.15rem;flex:0 0 auto;border:1px solid var(--border)}
+  [data-theme="terminal"] .avatar,[data-theme="mono"] .avatar{border-radius:0}
+  .who{flex:1;min-width:0}
+  .who b{display:block;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .who span{font-size:.83rem;color:var(--muted)}
+  .num{font-size:.8rem;color:var(--muted);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .chip{font-size:.83rem;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)}
+  [data-theme="terminal"] .chip,[data-theme="mono"] .chip,[data-theme="paper"] .chip{border-radius:2px}
+  .fields{display:grid;gap:4px;font-size:.93rem;margin-bottom:10px}
+  .fields div span{color:var(--muted)}
+  .message{background:var(--surface-2);border-radius:calc(var(--radius) * .7);padding:14px 16px;white-space:pre-wrap;word-break:break-word;border-right:3px solid var(--accent)}
+  .message.none{color:var(--muted);font-style:italic;border-right-color:var(--border)}
+
+  .empty{text-align:center;padding:60px 20px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius)}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static}
+    .kpis{grid-template-columns:repeat(3,1fr)}
+    .kpi.main{grid-column:auto}
+    .kpi.main .v{font-size:1.9rem}
+  }
+  @media (max-width:520px){
+    .kpis{grid-template-columns:1fr 1fr}
+    .kpi.main{grid-column:1 / -1}
+    .card{padding:16px}
+    .search{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hdr">
+    <div class="brand">
+      <div class="brand-mark">₪</div>
+      <div><h1>מזומן-פלוס · לוח הזמנות</h1><small>כל ההזמנות שנשלחו מהאתר, בזמן אמת</small></div>
+    </div>
+    <div class="live" id="live"><span class="dot"></span><span id="liveText">מתחבר…</span></div>
+  </div>
+</header>
+
+<!-- בחירת עיצוב -->
+<div class="themes">
+  <div class="wrap themes-inner" id="themes"><span class="themes-label">סגנון:</span></div>
+</div>
+
+<div class="demo-banner" id="demoBanner" hidden>מצב הדגמה: מוצגים נתונים לדוגמה. אחרי שתמלא את firebase-config.js יופיעו כאן ההזמנות האמיתיות.</div>
+
+<div class="wrap layout">
+  <aside>
+    <div class="kpis">
+      <div class="kpi main"><div class="v" id="kTotal">0</div><div class="l">סה"כ הזמנות</div></div>
+      <div class="kpi"><div class="v" id="kToday">0</div><div class="l">היום</div></div>
+      <div class="kpi"><div class="v" id="kHour">0</div><div class="l">בשעה האחרונה</div></div>
+    </div>
+    <div class="panel">
+      <h2>הפריטים המבוקשים</h2>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="panel">
+      <h2>דגמי מכונות נפוצים</h2>
+      <div class="models" id="models"></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="feed-head">
+      <h2>ההזמנות שנשלחו</h2>
+      <input class="search" id="search" type="search" placeholder="חיפוש בהזמנות…">
+    </div>
+    <div class="feed" id="feed"></div>
+  </main>
+</div>
+
+<script type="module">
+  import { firebaseConfig, ORDERS_COLLECTION } from './firebase-config.js';
+
+  /* ---------------- ערכות עיצוב ---------------- */
+  const THEMES = [
+    ['money',    'ירוק כסף',   ['#0e3b2e','#e8b931','#f3f6f4']],
+    ['neon',     'ניאון',      ['#0b0d17','#00e5ff','#ff2bd6']],
+    ['clean',    'נקי',        ['#ffffff','#2563eb','#18181b']],
+    ['vault',    'כספת',       ['#0f1626','#d4af37','#f1ead8']],
+    ['terminal', 'טרמינל',     ['#000000','#33ff66','#ccff00']],
+    ['pop',      'פופ',        ['#ff2e88','#7c3aed','#fff0f6']],
+    ['paper',    'נייר ישן',   ['#f4ecd8','#7a2e1d','#3a2e1f']],
+    ['cosmic',   'קוסמי',      ['#140b2e','#a78bfa','#f0abfc']],
+    ['sunset',   'שקיעה',      ['#f25c05','#d7263d','#fff5ec']],
+    ['mono',     'שחור-לבן',   ['#000000','#ffffff','#888888']],
+  ];
+  const themesEl = document.getElementById('themes');
+  function setTheme(id){
+    document.documentElement.dataset.theme = id;
+    themesEl.querySelectorAll('.tbtn').forEach(b => b.classList.toggle('active', b.dataset.id === id));
+    try { localStorage.setItem('inon-theme', id); } catch(e) {}
+  }
+  THEMES.forEach(([id, name, cols]) => {
+    const b = document.createElement('button');
+    b.className = 'tbtn'; b.dataset.id = id; b.type = 'button';
+    const sw = document.createElement('span'); sw.className = 'sw';
+    cols.forEach(c => { const i = document.createElement('i'); i.style.background = c; sw.appendChild(i); });
+    b.append(sw, document.createTextNode(name));
+    b.onclick = () => setTheme(id);
+    themesEl.appendChild(b);
+  });
+  let saved = new URLSearchParams(location.search).get('theme');
+  if (!saved) { try { saved = localStorage.getItem('inon-theme'); } catch(e) {} }
+  setTheme(THEMES.some(t => t[0] === saved) ? saved : 'money');
+
+  /* ---------------- מצב ---------------- */
+  const ALL_ITEMS = [
+    'גלילי גומי להזנת נייר-שטרות',
+    'מחסניות דיו',
+    'סליל פס-הכסף המנצנץ',
+    'חותמת "סימן מים" (דגם CV-5 משופר)',
+    'פנס בדיקה אולטרה-סגול (UV)'
+  ];
+  // שדות שמוצגים בצורה מיוחדת; כל שדה אחר שיתווסף בעתיד יוצג אוטומטית
+  const KNOWN = new Set(['items','model','name','message','createdAt']);
+  const FIELD_LABELS = { phone:'טלפון', email:'מייל', city:'עיר', address:'כתובת' };
+
+  let orders = [];          // [{id, data, date}]
+  let seen = new Set();
+  let firstLoad = true;
+  const feedEl = document.getElementById('feed');
+  const searchEl = document.getElementById('search');
+
+  /* ---------------- עזרים ---------------- */
+  function timeAgo(d){
+    if (!d) return 'עכשיו';
+    const a = Math.max(0, Math.round((Date.now() - d) / 1000));
+    if (a < 45) return 'עכשיו';
+    if (a < 3600) { const n = Math.max(1, Math.round(a/60)); return n === 1 ? 'לפני דקה' : `לפני ${n} דקות`; }
+    if (a < 86400) { const n = Math.round(a/3600); return n === 1 ? 'לפני שעה' : n === 2 ? 'לפני שעתיים' : `לפני ${n} שעות`; }
+    if (a < 86400*7) { const n = Math.round(a/86400); return n === 1 ? 'אתמול' : n === 2 ? 'שלשום' : `לפני ${n} ימים`; }
+    return d.toLocaleDateString('he-IL');
+  }
+  function fullTime(d){ return d ? d.toLocaleString('he-IL', { dateStyle:'short', timeStyle:'short' }) : ''; }
+  function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function str(v){ return (typeof v === 'string' || typeof v === 'number') ? String(v) : ''; }
+
+  /* ---------------- סטטיסטיקות ---------------- */
+  function renderStats(){
+    const now = Date.now();
+    const startOfDay = new Date(); startOfDay.setHours(0,0,0,0);
+    document.getElementById('kTotal').textContent = orders.length.toLocaleString('he-IL');
+    document.getElementById('kToday').textContent = orders.filter(o => !o.date || o.date >= startOfDay).length;
+    document.getElementById('kHour').textContent  = orders.filter(o => !o.date || now - o.date < 3600e3).length;
+
+    const counts = new Map(ALL_ITEMS.map(i => [i, 0]));
+    orders.forEach(o => (Array.isArray(o.data.items) ? o.data.items : []).forEach(i => counts.set(i, (counts.get(i) || 0) + 1)));
+    const sorted = [...counts].sort((a,b) => b[1] - a[1]);
+    const max = Math.max(1, ...sorted.map(x => x[1]));
+    const bars = document.getElementById('bars'); bars.replaceChildren();
+    sorted.forEach(([name, n]) => {
+      const row = el('div','bar-row');
+      const top = el('div','top'); top.append(el('span',null,name), el('b',null,n));
+      const tr = el('div','track'); const f = el('div','fill'); f.style.width = (n / max * 100) + '%'; tr.appendChild(f);
+      row.append(top, tr); bars.appendChild(row);
+    });
+
+    const mc = new Map();
+    orders.forEach(o => { const m = str(o.data.model).trim(); if (m) mc.set(m, (mc.get(m) || 0) + 1); });
+    const models = document.getElementById('models'); models.replaceChildren();
+    const topModels = [...mc].sort((a,b) => b[1] - a[1]).slice(0, 12);
+    if (!topModels.length) models.appendChild(el('span','empty-s','עדיין אין נתונים'));
+    topModels.forEach(([m, n]) => { const s = el('span', null, m); s.appendChild(el('b', null, '×' + n)); models.appendChild(s); });
+  }
+
+  /* ---------------- כרטיס הזמנה ---------------- */
+  function renderCard(o, index){
+    const d = o.data;
+    const card = el('article','card');
+    const name = str(d.name).trim();
+
+    const top = el('div','c-top');
+    const av = el('div','avatar', name ? name[0] : '?');
+    const who = el('div','who');
+    who.append(el('b', null, name || 'שולח אנונימי'));
+    const t = el('span', null, timeAgo(o.date)); t.title = fullTime(o.date); t.dataset.ts = o.date ? o.date.getTime() : '';
+    who.appendChild(t);
+    top.append(av, who, el('span','num', '#' + index));
+    card.appendChild(top);
+
+    const items = Array.isArray(d.items) ? d.items : [];
+    if (items.length){
+      const chips = el('div','chips');
+      items.forEach(i => chips.appendChild(el('span','chip', str(i))));
+      card.appendChild(chips);
+    }
+
+    const fields = el('div','fields');
+    if (str(d.model)) { const r = el('div'); r.append(el('span', null, 'דגם המכונה: '), document.createTextNode(str(d.model))); fields.appendChild(r); }
+    Object.keys(d).filter(k => !KNOWN.has(k) && str(d[k])).forEach(k => {
+      const r = el('div'); r.append(el('span', null, (FIELD_LABELS[k] || k) + ': '), document.createTextNode(str(d[k]))); fields.appendChild(r);
+    });
+    if (fields.childElementCount) card.appendChild(fields);
+
+    const msg = str(d.message).trim();
+    card.appendChild(msg ? el('div','message', msg) : el('div','message none', 'לא נכתבה הודעה'));
+    return card;
+  }
+
+  function renderFeed(){
+    const q = searchEl.value.trim().toLowerCase();
+    const list = q ? orders.filter(o => JSON.stringify(o.data).toLowerCase().includes(q)) : orders;
+    feedEl.replaceChildren();
+    if (!list.length){
+      feedEl.appendChild(el('div','empty', q ? 'לא נמצאו הזמנות שמתאימות לחיפוש' : 'עדיין לא נשלחו הזמנות. ברגע שמישהו ישלח, היא תופיע כאן.'));
+      return;
+    }
+    list.forEach(o => {
+      const idx = orders.length - orders.indexOf(o);
+      const c = renderCard(o, idx);
+      if (!firstLoad && !seen.has(o.id)) c.classList.add('new');
+      feedEl.appendChild(c);
+    });
+    orders.forEach(o => seen.add(o.id));
+    firstLoad = false;
+  }
+
+  function update(newOrders){
+    orders = newOrders.sort((a,b) => (b.date || Infinity) - (a.date || Infinity));
+    renderStats(); renderFeed();
+  }
+  searchEl.addEventListener('input', renderFeed);
+
+  // רענון "לפני X דקות" כל חצי דקה
+  setInterval(() => document.querySelectorAll('[data-ts]').forEach(s => { if (s.dataset.ts) s.textContent = timeAgo(new Date(+s.dataset.ts)); }), 30000);
+
+  const live = document.getElementById('live'), liveText = document.getElementById('liveText');
+  function setLive(on, text){ live.classList.toggle('off', !on); liveText.textContent = text; }
+
+  /* ---------------- חיבור ל-Firebase ---------------- */
+  async function startLive(){
+    const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+    const { getFirestore, collection, query, orderBy, limit, onSnapshot } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+    const db = getFirestore(initializeApp(firebaseConfig));
+    const q = query(collection(db, ORDERS_COLLECTION), orderBy('createdAt','desc'), limit(1000));
+    onSnapshot(q, snap => {
+      setLive(true, 'בשידור חי');
+      update(snap.docs.map(doc => {
+        const data = doc.data();
+        return { id: doc.id, data, date: data.createdAt?.toDate ? data.createdAt.toDate() : null };
+      }));
+    }, err => { console.error(err); setLive(false, 'שגיאת חיבור'); });
+  }
+
+  /* ---------------- מצב הדגמה ---------------- */
+  function startDemo(){
+    document.getElementById('demoBanner').hidden = false;
+    setLive(true, 'הדגמה חיה');
+    const names = ['', 'דני', 'מיכל', '', 'יוסי הגדול', 'רונית', '', 'אבי', 'נועה'];
+    const models = ['CV-5', 'CV-5', 'MP-200', 'ShekelJet 3000', 'CV-5', 'MP-200', 'X-Press Mini'];
+    const msgs = ['', 'המכונה מצפצפת כבר שלושה ימים, דחוף!', '', 'השטר של ה-100 יצא עם שפם. שוב.', 'כמה זמן לוקח משלוח לפח הירוק ברחוב שלי?', '', 'הזמנתי פיצה כמו שכתוב בתקלה 313, זה עבד'];
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const make = (minsAgo, i) => {
+      const items = ALL_ITEMS.filter(() => Math.random() < .35);
+      if (!items.length) items.push(pick(ALL_ITEMS));
+      const data = { items, model: pick(models), createdAt: null };
+      const n = pick(names); if (n) data.name = n;
+      const m = pick(msgs); if (m) data.message = m;
+      return { id: 'demo' + i + '-' + Math.random(), data, date: new Date(Date.now() - minsAgo * 60000) };
+    };
+    const list = [];
+    [2,5,11,24,38,55,90,140,260,400,700,1500].forEach((m,i) => list.push(make(m,i)));
+    update(list);
+    let k = 100;
+    setInterval(() => { orders.push(make(0, k++)); update(orders); }, 9000);
+  }
+
+  if (firebaseConfig.apiKey) {
+    startLive().catch(err => { console.error(err); setLive(false, 'שגיאת חיבור'); });
+  } else {
+    startDemo();
+  }
+</script>
+</body>
+</html>
